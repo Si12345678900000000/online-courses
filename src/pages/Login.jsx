@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-export default function Login({ setIsLoggedIn }) {
+function Login({ setIsLoggedIn }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
@@ -19,36 +19,34 @@ export default function Login({ setIsLoggedIn }) {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-[#EFE6D8] p-6">
+    <div className="flex justify-center items-center min-h-screen bg-[#F5F1E6] p-6">
       <form
         onSubmit={handleLogin}
-        className="bg-[#E2D4C2] p-8 rounded-3xl shadow-md w-full max-w-md"
+        className="bg-[#EFE6D0] p-8 rounded-3xl shadow-lg w-full max-w-md"
       >
-        <h1 className="text-3xl font-bold mb-6 text-center text-[#2F1F1F]">
-          Login
-        </h1>
+        <h1 className="text-2xl font-bold mb-6 text-center text-[#3E2F1C]">Login</h1>
 
-        <label className="block mb-2 font-semibold text-[#5C4033]">Email</label>
+        <label className="block mb-2 font-semibold text-[#3E2F1C]">Email</label>
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full p-2 mb-4 border rounded bg-[#F5EFE6]"
+          className="w-full p-2 mb-4 border rounded"
           required
         />
 
-        <label className="block mb-2 font-semibold text-[#5C4033]">Password</label>
+        <label className="block mb-2 font-semibold text-[#3E2F1C]">Password</label>
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full p-2 mb-4 border rounded bg-[#F5EFE6]"
+          className="w-full p-2 mb-4 border rounded"
           required
         />
 
         <button
           type="submit"
-          className="w-full bg-[#8B5E3C] text-white py-2 rounded hover:bg-[#70452A] transition"
+          className="w-full bg-[#C79C6F] text-white py-2 rounded hover:bg-[#A67C50] transition"
         >
           Login
         </button>
@@ -56,3 +54,5 @@ export default function Login({ setIsLoggedIn }) {
     </div>
   );
 }
+
+export default Login;

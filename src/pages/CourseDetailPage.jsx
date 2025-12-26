@@ -2,7 +2,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { coursesData } from "../data/data";
 
-export default function CourseDetailPage({ isLoggedIn }) {
+function CourseDetailPage({ isLoggedIn }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const [course, setCourse] = useState(null);
@@ -23,25 +23,26 @@ export default function CourseDetailPage({ isLoggedIn }) {
       alert("You must log in first!");
       return;
     }
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
-    cart.push(course);
-    localStorage.setItem("cart", JSON.stringify(cart));
+    const storedCart = JSON.parse(localStorage.getItem("cart")) || [];
+    localStorage.setItem("cart", JSON.stringify([...storedCart, course]));
     alert(`${course.title} added to cart!`);
   };
 
   return (
-    <div className="p-6 max-w-4xl mx-auto bg-[#EFE6D8] rounded-2xl shadow-lg">
-      <h1 className="text-3xl font-bold mb-4 text-[#5C4033]">{course.title}</h1>
-      <p className="mb-2 text-[#5C4033]">{course.fullDescription}</p>
-      <p className="mb-1 text-[#5C4033]">Lessons: {course.lessonsCount}</p>
-      <p className="mb-1 text-[#5C4033]">Level: {course.level}</p>
-      <p className="mb-1 font-semibold text-[#2F1F1F]">Price: ${course.price}</p>
+    <div className="p-6 max-w-4xl mx-auto bg-[#F5F1E6] rounded-3xl shadow-lg">
+      <h1 className="text-3xl font-bold mb-4">{course.title}</h1>
+      <p className="mb-2 text-[#8B6E4E]">{course.fullDescription}</p>
+      <p className="mb-1">Lessons: {course.lessonsCount}</p>
+      <p className="mb-1">Level: {course.level}</p>
+      <p className="mb-1 font-semibold">Price: ${course.price}</p>
       <button
         onClick={handleAddToCart}
-        className="bg-[#A36B4C] text-white px-4 py-2 rounded hover:bg-[#8B5E3C] mt-4"
+        className="bg-[#C79C6F] text-white px-4 py-2 rounded hover:bg-[#A67C50] mt-4 transition"
       >
         Add to Cart
       </button>
     </div>
   );
 }
+
+export default CourseDetailPage;

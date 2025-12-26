@@ -1,7 +1,6 @@
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#EFE6D8] text-[#2F1F1F]">
-
+    <div className="min-h-screen bg-[#F5F1E6] text-[#3E2F1C]">
       
       <section className="max-w-7xl mx-auto px-6 py-28 text-center">
         <h1 className="text-5xl font-bold mb-6 leading-tight">
@@ -10,26 +9,26 @@ export default function Home() {
           Build With Confidence.
         </h1>
 
-        <p className="text-lg text-[#5C4033] max-w-2xl mx-auto mb-10">
+        <p className="text-lg text-[#8B6E4E] max-w-2xl mx-auto mb-10">
           Carefully crafted online courses for real-world skills
           and long-term growth.
         </p>
 
         <a
           href="/courses"
-          className="inline-block bg-[#8B5E3C] text-white px-10 py-3 rounded-full font-semibold hover:bg-[#70452A] transition"
+          className="inline-block bg-[#C79C6F] text-white px-10 py-3 rounded-full font-semibold hover:bg-[#A67C50] transition"
         >
           Explore Courses
         </a>
       </section>
 
-      
-      <section className="bg-[#D8C9B6] py-24">
+      {/* ABOUT */}
+      <section className="bg-[#EFE6D0] py-24">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-3xl font-semibold mb-6">
             About Our Platform
           </h2>
-          <p className="text-[#5C4033] leading-relaxed text-lg">
+          <p className="text-[#8B6E4E] leading-relaxed text-lg">
             We provide premium online courses in development, design,
             and modern technologies. Our focus is clarity, structure,
             and real career impact — not just theory.
@@ -37,7 +36,7 @@ export default function Home() {
         </div>
       </section>
 
-      
+    
       <section className="py-24">
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="text-3xl font-semibold text-center mb-16">
@@ -52,13 +51,12 @@ export default function Home() {
             ].map((item) => (
               <div
                 key={item}
-                className="bg-[#E2D4C2] p-10 rounded-3xl shadow-sm 
-                           hover:shadow-lg hover:scale-105 transition-transform duration-300"
+                className="bg-[#EFE6D0] p-10 rounded-3xl shadow-sm hover:shadow-md hover:scale-105 transition"
               >
                 <h3 className="text-xl font-semibold mb-4">
                   {item}
                 </h3>
-                <p className="text-[#5C4033]">
+                <p className="text-[#8B6E4E]">
                   Structured lessons designed to help you apply
                   knowledge immediately.
                 </p>
@@ -69,7 +67,7 @@ export default function Home() {
       </section>
 
       
-      <section className="bg-[#D8C9B6] py-24">
+      <section className="bg-[#EFE6D0] py-24">
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="text-3xl font-semibold text-center mb-16">
             Student Feedback
@@ -83,10 +81,9 @@ export default function Home() {
             ].map((text, i) => (
               <div
                 key={i}
-                className="bg-[#E2D4C2] p-8 rounded-3xl shadow-sm 
-                           hover:shadow-lg hover:scale-105 transition-transform duration-300"
+                className="bg-[#EFE6D0] p-8 rounded-3xl shadow-sm hover:shadow-md hover:scale-105 transition"
               >
-                <p className="text-[#5C4033] mb-4">
+                <p className="text-[#8B6E4E] mb-4">
                   “{text}”
                 </p>
                 <span className="font-semibold">
@@ -97,7 +94,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
     </div>
   );
 }
